@@ -1,7 +1,7 @@
 # Final Master Pipeline: ROGII Wellbore Geology Prediction
 
 ## 1. Introduction
-This document serves as the definitive master plan for the ROGII Wellbore Geology Prediction competition. Synthesizing the Deep Learning strategies of Agent B, the Physics-Informed Feature Engineering of Agent C, and the final pragmatic constraints ruled by the Arbiter (Agent E), this pipeline balances high predictive accuracy with strict computational feasibility. The ultimate goal is to process complex geological and trajectory data within Kaggle's 9-hour, single/dual NVIDIA T4 GPU inference constraint.
+This document outlines the deep learning and physics-informed feature engineering architecture designed for the ROGII Wellbore Geology Prediction competition, balancing predictive accuracy with Kaggle's 9-hour single/dual NVIDIA T4 GPU inference budget.
 
 ## 2. Feature Engineering
 
@@ -24,7 +24,7 @@ The feature engineering strategy combines the best physical and geological repre
 
 ## 3. Strict Deep Learning Architectures
 
-In strict adherence to the Arbiter's ruling, computationally exorbitant methods (e.g., fPINNs, SPDEs, TDA, and heavy $O(N^2)$ Transformers) are excluded. The pipeline relies strictly on the following highly efficient deep learning architectures:
+To respect the 9-hour GPU budget, computationally heavy methods (e.g., fPINNs, SPDEs, TDA, and quadratic $O(N^2)$ Transformers) are excluded in favor of linear/convolutional sequence models:
 
 ### A. 1D U-Net (Segmentation Approach)
 Treats the wellbore trajectory as a 1D image, mapping an input sequence of $[N \times \text{Features}]$ to an output sequence of $[N \times 1]$ for TVT. The contracting path captures the global geological trend, while the expansive path with skip connections localizes exact boundary transitions.

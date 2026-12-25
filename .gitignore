@@ -1,0 +1,18 @@
+# Secrets & credentials
+kaggle.json
+.env
+
+# Competition raw data & cache
+competition_data/
+data/
+.cache/
+*.zip
+*.parquet
+*.csv
+*.npy
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
